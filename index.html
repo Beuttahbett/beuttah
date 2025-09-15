@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinani Consulting | Data, Compliance & Automation Solutions</title>
+    <meta name="description" content="Professional data services, compliance solutions, and workflow automation for businesses, NGOs, and startups.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #2e86c1;
+            --accent: #27ae60;
+            --light: #f8f9fa;
+            --dark: #2c3e50;
+            --gray: #7f8c8d;
+            --light-gray: #ecf0f1;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-menu li {
+            margin-left: 30px;
+        }
+        
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu a:hover {
+            color: var(--secondary);
+        }
+        
+        .cta-button {
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #219653;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            font-size: 24px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, var(--light) 0%, #e8f4fc 100%);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--dark);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .btn-primary {
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #219653;
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Services Overview */
+        .services-overview {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        /* All Services Section */
+        .all-services {
+            padding: 80px 0;
+            background-color: var(--light-gray);
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .service-detail-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-detail-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .service-detail-icon {
+            font-size: 30px;
+            color: var(--secondary);
+            margin-right: 15px;
+            background-color: var(--light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .service-detail-title {
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+        
+        .service-detail-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        .service-detail-content p {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+        
+        .author-info h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--light-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                display: flex;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 120px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Kinani Consulting</a>
+            
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu">
+                <li><a href="#">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#" class="cta-button">Book Consultation</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Turning Data, Compliance & Automation into Growth</h1>
+            <p>At Kinani Consulting, led by Kinani Ramba, we help businesses, NGOs, and startups unlock insights, secure their data, and automate their workflows.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">Book a Consultation</a>
+                <a href="#services" class="btn-secondary">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Overview -->
+    <section class="services-overview">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Specialized Services</h2>
+                <p>Comprehensive solutions to transform your data into actionable insights and streamline your operations</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Web Scraping</h3>
+                    <p>Automated data collection for competitor monitoring, price tracking, and market research.</p>
+                    <a href="#" class="cta-button">Request Demo Dataset</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Cybersecurity & Compliance</h3>
+                    <p>Compliance frameworks for Kenya DPA, GDPR, and NGO data protection requirements.</p>
+                    <a href="#" class="cta-button">Compliance Checkup</a>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Data Dashboards & BI</h3>
+                    <p>Turn raw data into decision-making tools with Power BI and Data Studio dashboards.</p>
+                    <a href="#" class="cta-button">View Samples</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- All Services Section -->
+    <section class="all-services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Complete Service Offerings</h2>
+                <p>End-to-end solutions to address your data, compliance, and automation needs</p>
+            </div>
+            
+            <div class="services-container">
+                <!-- Service 1 -->
+                <div class="service-detail-card">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="service-detail-title">Web Scraping</h3>
+                    </div>
+                    <div class="service-detail-content">
+                        <h4>What it is:</h4>
+                        <p>Automated data collection from web sources with advanced extraction techniques.</p>
+                        <h4>What we solve:</h4>
+                        <p>Competitor monitoring, price tracking, market research, and lead generation.</p>
+                        <a href="#" class="cta-button">Request a Demo Dataset</a>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-detail-card">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="service-detail-title">Cybersecurity & Data Protection Policies</h3>
+                    </div>
+                    <div class="service-detail-content">
+                        <h4>What it is:</h4>
+                        <p>Compliance frameworks (Kenya DPA, GDPR, NGO data protection standards).</p>
+                        <h4>What we solve:</h4>
+                        <p>Avoid penalties, ensure donor compliance, build client trust, and secure sensitive data.</p>
+                        <a href="#" class="cta-button">Get a Compliance Checkup</a>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-detail-card">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="service-detail-title">Data Dashboards & Business Intelligence</h3>
+                    </div>
+                    <div class="service-detail-content">
+                        <h4>What it is:</h4>
+                        <p>Interactive dashboards using Power BI, Data Studio, and custom visualization tools.</p>
+                        <h4>What we solve:</h4>
+                        <p>Turn raw data into decision-making tools, identify trends, and track KPIs.</p>
+                        <a href="#" class="cta-button">View Sample Dashboard</a>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-detail-card">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="service-detail-title">Workflow Automation</h3>
+                    </div>
+                    <div class="service-detail-content">
+                        <h4>What it is:</h4>
+                        <p>Custom automations and API integrations for business processes.</p>
+                        <h4>What we solve:</h4>
+                        <p>Save time, reduce errors, streamline operations, and improve efficiency.</p>
+                        <a href="#" class="cta-button">Automate My Workflows</a>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="service-detail-card">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3 class="service-detail-title">Retail Market Intelligence</h3>
+                    </div>
+                    <div class="service-detail-content">
+                        <h4>What it is:</h4>
+                        <p>Market share and competitor tracking system for retail businesses.</p>
+                        <h4>What we solve:</h4>
+                        <p>FMCG visibility, supermarket sales data, rural/urban market insights.</p>
+                        <a href="#" class="cta-button">Request Market Report</a>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="service-detail-card">
+                    <div class="service-detail-header">
+                        <div class="service-detail-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 class="service-detail-title">WhatsApp Chatbots</h3>
+                    </div>
+                    <div class="service-detail-content">
+                        <h4>What it is:</h4>
+                        <p>Pre-built bots for SMEs and NGOs with custom automation flows.</p>
+                        <h4>What we solve:</h4>
+                        <p>Customer support, order automation, awareness campaigns, and lead qualification.</p>
+                        <a href="#" class="cta-button">See Demo Chatbot</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Hear from businesses that have transformed their operations with our solutions</p>
+            </div>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The retail market intelligence system provided by Kinani Consulting completely transformed how we track competitor pricing and market share. Their insights helped us increase sales by 23% in just one quarter."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JM</div>
+                        <div class="author-info">
+                            <h4>James Mwangi</h4>
+                            <p>Retail Director, FMCG Company</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As an NGO handling sensitive donor data, compliance was a major concern. Kinani Consulting implemented a comprehensive data protection framework that ensured we met all GDPR and Kenya DPA requirements."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SN</div>
+                        <div class="author-info">
+                            <h4>Sarah Njoroge</h4>
+                            <p>Executive Director, Health NGO</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Kinani Consulting</h3>
+                    <p>Turning data, compliance, and automation into growth opportunities for businesses, NGOs, and startups.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Scraping</a></li>
+                        <li><a href="#">Cybersecurity & Compliance</a></li>
+                        <li><a href="#">Data Dashboards & BI</a></li>
+                        <li><a href="#">Workflow Automation</a></li>
+                        <li><a href="#">Market Intelligence</a></li>
+                        <li><a href="#">WhatsApp Chatbots</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Team</a></li>
+                        <li><a href="#">Case Studies</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-envelope"></i> info@kinaniconsulting.com</li>
+                        <li><i class="fas fa-phone"></i> +254 700 123 456</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Nairobi, Kenya</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Kinani Consulting. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.querySelector('.mobile-menu-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-menu') && !e.target.closest('.mobile-menu-btn')) {
+                navMenu.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
